@@ -1,21 +1,26 @@
 # Data Science, Machine Learning & Analysis
 
-A portfolio of reproducible data projects, from exploratory analysis to predictive modeling. Each project is designed to explain the question, data, method, results, and limitations—not just the final score.
+A runnable, reproducible binary-classification project using scikit-learn's built-in breast cancer dataset (no download required). It trains a baseline logistic-regression pipeline, reports holdout metrics, and saves the fitted model and metrics as artifacts.
 
-## Project showcase
+## Run locally
 
-- **Exploratory data analysis** — clean a public dataset, investigate trends and missingness, and communicate findings with clear visualizations.
-- **Customer churn prediction** — build a leakage-aware classification pipeline, compare a baseline with tree-based models, and inspect precision/recall trade-offs.
-- **Regression and feature analysis** — establish a simple baseline, evaluate errors by segment, and explain which features contribute to predictions.
+```bash
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\\Scripts\\activate
+pip install -r requirements.txt
+python -m src.train --environment dev
+pytest
+```
 
-## Toolkit
+The first run writes `artifacts/model.joblib` and `artifacts/metrics.json`. Choose `dev`, `sit`, `uat`, or `prod` to load the corresponding non-secret settings from `config/environments/`.
 
-Python, pandas, NumPy, Jupyter, scikit-learn, matplotlib/seaborn, and standard model evaluation techniques.
+## Project layout
 
-## Project standards
+- `src/train.py` — data split, preprocessing/model pipeline, evaluation, and artifact output.
+- `config/environments/` — environment-specific training settings; no credentials are stored here.
+- `tests/` — smoke test for the end-to-end training path.
+- `Dockerfile` — reproducible container entry point.
 
-Use public or synthetic data; document its source and license. Keep notebooks reproducible, split data before fitting preprocessing steps, compare against a baseline, and discuss limitations. Avoid committing datasets containing personal or sensitive information.
+## Notes
 
-## Structure
-
-Projects will live in self-contained directories with a README, notebook or source code, environment instructions, and results. Large datasets and generated artifacts should be excluded from Git.
+The included dataset is provided by scikit-learn for educational use. This example is not a medical diagnostic tool. Review dataset/model licenses and limitations before adapting it to real use.

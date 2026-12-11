@@ -1,0 +1,4 @@
+test_size: 0.25
+random_seed: 42
+max_iterations: 1000
+artifact_dir: artifacts/dev
